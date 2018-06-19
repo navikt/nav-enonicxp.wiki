@@ -141,3 +141,9 @@ function importUsers(socket) {
   // Some import users logic here
 }
 ```
+
+## Notes ##
+
+To create async task you need to utilize the task lib from XP
+
+To do updates on content, the function need to be done in a user context. Use context lib from XP
