@@ -5,7 +5,7 @@ Cache-løsningen vår har fire lag:
 - Backend cache i XP sitecontent-service
 
 #### Redis HTML-cache
-HTML-cachen har keys på dette formatet: `<path>:<deploy-miljø>:render:<build-id>:<dekoratør-version-id>`
+HTML-cachen har keys på dette formatet: `<path>:<deploy-miljø>:render:<frontend-build-id>:<dekoratøren-build-id>`
 
 F.eks: `/min-path:prod:render:1234abcd:4321bcda`
 
