@@ -25,6 +25,6 @@ Backend-cachen får en ny key prefix for _hvert eneste_ publiserings-event fra X
 
 <br/><br/>
 ### Invalidering av cachen
-Når et innhold publiseres eller avpubliseres i XP, sender XP et signal for invalidering av cachen. Dette kallet går via [revalidator-proxy](https://github.com/navikt/nav-enonicxp-frontend-revalidator-proxy). Denne appen har mulighet til å kalle XP-frontend poddene individuelt, slik at disse kan slette sin lokale cache.
+Når et innhold publiseres eller avpubliseres i XP, sender XP et kall til frontend for invalidering av cachen. Dette kallet går via [revalidator-proxy](https://github.com/navikt/nav-enonicxp-frontend-revalidator-proxy). Denne appen har mulighet til å kalle XP-frontend poddene individuelt, slik at disse kan slette sin lokale cache.
 
 ![xp-cache-invalidation](https://github.com/user-attachments/assets/53e11c0d-aee0-4b25-8eb3-1e522e285b25)
