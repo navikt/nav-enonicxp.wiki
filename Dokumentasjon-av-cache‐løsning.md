@@ -5,12 +5,14 @@ Cache-løsningen har fire lag:
 - Backend cache i XP sitecontent-service
 
 Redis HTML-cache har keys på dette formatet:
-`<path>:<deploy-miljø>:render:<build-id>:<dekoratør-version-id>` - Dvs key'en er unik for hver path, miljø, app-versjon og dekoratør-versjon. HTML cache har TTL på 24 timer. TTL resettes ved hver get-request til Redis.
+`<path>:<deploy-miljø>:render:<build-id>:<dekoratør-version-id>`
+Dvs key'en er unik for hver path, miljø, app-versjon og dekoratør-versjon. HTML cache har TTL på 24 timer. TTL resettes ved hver get-request til Redis.
 F.eks:
 `/min-path:prod:render:1234abcd:4321bcda`
 
 Redis JSON-cache har keys på dette formatet:
-`<path>:<deploy-miljø>:xp-response` - Denne cachen vil derfor være persistent på tvers av app og dekoratør-versjoner. JSON-cache has TTL på 72 timer (resettes ikke).
+`<path>:<deploy-miljø>:xp-response`
+Denne cachen vil derfor være persistent på tvers av app og dekoratør-versjoner. JSON-cache has TTL på 72 timer (resettes ikke).
 
 Backend-cachen får en ny key prefix for _hvert eneste_ publiserings-event i XP, slik at denne aldri trenger å invalideres. Den er av samme grunn som regel ganske kortvarig. 
 
