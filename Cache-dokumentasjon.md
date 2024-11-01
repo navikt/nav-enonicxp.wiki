@@ -1,7 +1,7 @@
 Cache-løsningen har fire lag:
 - Frontend HTML cache in-memory på hver XP-frontend pod
 - Frontend HTML cache i Redis
-- Frontend cache for response fra XP sitecontent-service i Redis
+- Frontend cache for JSON-response fra XP sitecontent-service i Redis
 - Backend cache i XP sitecontent-service
 
 ![xp-cache-response-flow](https://github.com/user-attachments/assets/fb250466-5435-46de-8558-5c5746876005)
