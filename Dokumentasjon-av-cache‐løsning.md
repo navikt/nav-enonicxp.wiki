@@ -7,9 +7,10 @@ Cache-løsningen har fire lag:
 #### Redis HTML-cache
 HTML-cachen har keys på dette formatet: `<path>:<deploy-miljø>:render:<build-id>:<dekoratør-version-id>`
 
-Dvs key'en er unik for hver path, miljø, app-versjon og dekoratør-versjon. HTML cache har TTL på 24 timer. TTL resettes ved hver get-request til Redis.
-F.eks:
-`/min-path:prod:render:1234abcd:4321bcda`
+F.eks: `/min-path:prod:render:1234abcd:4321bcda`
+
+Key'en er dermed unik for hver path, miljø, app-versjon og dekoratør-versjon. HTML cachen har TTL på 24 timer. TTL resettes til 24 timer ved hver get-request til Redis.
+
 
 #### Redis JSON-cache
 JSON-cachen har keys på dette formatet: `<path>:<deploy-miljø>:xp-response`
