@@ -4,7 +4,17 @@ Cache-løsningen har fire lag:
 - Frontend cache for JSON-response fra XP sitecontent-service i Redis
 - Backend cache i XP sitecontent-service
 
-![xp-cache-response-flow](https://github.com/user-attachments/assets/fb250466-5435-46de-8558-5c5746876005)
+Redis HTML-cache har keys på dette formatet:
+`<path>:<deploy-miljø>:render:<build-id>:<dekoratør-version-id>`
+
+Dvs key'en er unik for hver path, miljø, app-versjon og dekoratør-versjon
+
+F.eks:
+`/min-path:prod:render:1234abcd:4321bcda`
+
+Redis JSON-cache har keys på dette formatet:
+
+![xp-cache-response-flow](https://github.com/user-attachments/assets/a94c5888-baca-4cfa-ae8b-857010e51617)
 
 Når et innhold publiseres eller avpubliseres i XP, invalideres cachen:
 ![xp-cache-invalidation](https://github.com/user-attachments/assets/53e11c0d-aee0-4b25-8eb3-1e522e285b25)
