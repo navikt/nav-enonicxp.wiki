@@ -1,4 +1,4 @@
-Cache-løsningen har fire lag:
+Cache-løsningen vår har fire lag:
 - Frontend HTML cache in-memory på hver XP-frontend pod
 - Frontend HTML cache i Redis
 - Frontend cache for JSON-response fra XP sitecontent-service i Redis
