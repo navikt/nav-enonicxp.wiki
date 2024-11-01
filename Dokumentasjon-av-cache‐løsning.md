@@ -15,12 +15,16 @@ Key'en er dermed unik for hver path, miljø, app-versjon og dekoratør-versjon. 
 #### Redis JSON-cache
 JSON-cachen har keys på dette formatet: `<path>:<deploy-miljø>:xp-response`
 
-Denne cachen vil derfor være persistent på tvers av app og dekoratør-versjoner. JSON-cache has TTL på 72 timer (resettes ikke).
+Denne cachen vil derfor være persistent på tvers av app og dekoratør-versjoner. JSON cachen har TTL på 72 timer (resettes ikke).
 
-Backend-cachen får en ny key prefix for _hvert eneste_ publiserings-event i XP, slik at denne aldri trenger å invalideres. Den er av samme grunn som regel ganske kortvarig. 
+#### XP Backend-cache
+Backend-cachen får en ny key prefix for _hvert eneste_ publiserings-event fra XP/revalidator-proxy, slik at denne aldri trenger å invalideres. Den er av samme grunn som regel ganske kortvarig. 
 
+### Sekvens for cache-lookups
 ![xp-cache-response-flow](https://github.com/user-attachments/assets/a94c5888-baca-4cfa-ae8b-857010e51617)
 
+<br/><br/>
+### Invalidering av cachen
+Når et innhold publiseres eller avpubliseres i XP, sender XP et signal for invalidering av cachen. Dette kallet går via [revalidator-proxy](https://github.com/navikt/nav-enonicxp-frontend-revalidator-proxy). Denne appen har mulighet til å kalle XP-frontend poddene individuelt, slik at disse kan slette sin lokale cache.
 
-Når et innhold publiseres eller avpubliseres i XP, invalideres cachen:
 ![xp-cache-invalidation](https://github.com/user-attachments/assets/53e11c0d-aee0-4b25-8eb3-1e522e285b25)
