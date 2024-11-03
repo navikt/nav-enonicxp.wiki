@@ -15,7 +15,7 @@ Key'en er dermed unik for hver kombinasjon av path, miljø, app-versjon og dekor
 #### Redis JSON-cache
 Cacher JSON-response fra XP. JSON-cachen har keys på dette formatet: `<path>:<deploy-miljø>:xp-response`
 
-Denne cachen vil derfor være persistent på tvers av app og dekoratør-versjoner. JSON cachen har TTL på 72 timer (resettes ikke).
+Denne cachen vil være persistent på tvers av app og dekoratør-versjoner. JSON cachen har TTL på 72 timer (resettes ikke).
 
 #### XP Backend-cache
 Backend-cachen får en ny key prefix for _hvert eneste_ publiserings-event fra XP/revalidator-proxy, slik at denne aldri trenger å invalideres. Den er av samme grunn som regel ganske kortvarig. 
