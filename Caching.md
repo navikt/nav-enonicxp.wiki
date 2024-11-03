@@ -9,7 +9,7 @@ HTML-cachen har keys på dette formatet: `<path>:<deploy-miljø>:render:<fronten
 
 F.eks: `/min-path:prod:render:1234abcd:4321bcda`
 
-Key'en er dermed unik for hver path, miljø, app-versjon og dekoratør-versjon. HTML cachen har TTL på 24 timer. TTL resettes til 24 timer ved hver get-request til Redis.
+Key'en er dermed unik for hver kombinasjon av path, miljø, app-versjon og dekoratør-versjon. HTML cachen har TTL på 24 timer. TTL resettes til 24 timer ved hver get-request til Redis.
 
 
 #### Redis JSON-cache
