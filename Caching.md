@@ -13,7 +13,7 @@ Key'en er dermed unik for hver kombinasjon av path, miljø, app-versjon og dekor
 
 
 #### Redis JSON-cache
-JSON-cachen har keys på dette formatet: `<path>:<deploy-miljø>:xp-response`
+Cacher JSON-response fra XP. JSON-cachen har keys på dette formatet: `<path>:<deploy-miljø>:xp-response`
 
 Denne cachen vil derfor være persistent på tvers av app og dekoratør-versjoner. JSON cachen har TTL på 72 timer (resettes ikke).
 
