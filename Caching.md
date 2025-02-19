@@ -5,9 +5,9 @@ Cache-løsningen vår har fire lag:
 - Backend cache i XP sitecontent-service
 
 #### Redis HTML-cache
-HTML-cachen har keys på dette formatet: `<path>:<deploy-miljø>:render:<frontend-build-id>:<dekoratøren-build-id>`
+HTML-cachen har keys på dette formatet: `<deploy-miljø>:render:<frontend-build-id>:<dekoratøren-build-id>:<path>`
 
-F.eks: `/min-path:prod:render:1234abcd:4321bcda`
+F.eks: `prod:render:1234abcd:4321bcda:/min-path`
 
 Key'en er dermed unik for hver kombinasjon av path, miljø, app-versjon og dekoratør-versjon. App- eller dekoratør-versjon kan påvirke HTML'en som rendres, og denne cachen kan derfor ikke være persistent på tvers av app/dekoratør-versjoner. HTML-cache har TTL på 24 timer, og TTL resettes til 24 timer ved hver get-request til Redis.
 
